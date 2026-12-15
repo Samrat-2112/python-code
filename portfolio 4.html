@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Samrat, 2nd Year B.Tech Civil Engineering student at Bhagalpur College of Engineering (BCE) and beginner Python programmer." />
+  <title>Samrat | B.Tech Civil Engineering &amp; Python Portfolio</title>
+
+  <!-- Google Fonts: Inter for crisp engineering typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & COLOR PALETTE
+       ========================================================================== */
+    :root {
+      --navy-dark: #0f172a;
+      --navy-mid: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-offwhite: #f8fafc;
+      --white: #ffffff;
+
+      --amber: #d97706;
+      --amber-bright: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-light: #fef3c7;
+
+      --steel-blue: #0284c7;
+      --steel-blue-dark: #0369a1;
+      --steel-blue-light: #e0f2fe;
+
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 16px 32px -6px rgba(15, 23, 42, 0.16);
+      --transition: all 0.25s ease;
+      --max-width: 1140px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-offwhite);
+      color: var(--navy-mid);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & SECTION HEADERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      padding: 4.75rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--slate-600);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.25rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--amber), var(--steel-blue));
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .brand-accent {
+      color: var(--amber-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--slate-200);
+      padding: 0.4rem 0;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--white);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--amber-bright);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      padding: 0.5rem 0.65rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (Engineering Blueprint Grid)
+       ========================================================================== */
+    .hero {
+      background-color: var(--navy-dark);
+      background-image:
+        linear-gradient(rgba(2, 132, 199, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(2, 132, 199, 0.09) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--white);
+      padding: 5rem 0 5.5rem;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(2, 132, 199, 0.16);
+      border: 1px solid rgba(2, 132, 199, 0.42);
+      color: #7dd3fc;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amber-bright);
+    }
+
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+      font-weight: 600;
+      color: var(--amber-bright);
+      margin-bottom: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .hero-intro {
+      color: var(--slate-300);
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.55rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--amber);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--amber-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Profile Overview Card */
+    .hero-card {
+      background-color: rgba(30, 41, 59, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .avatar-initials {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--steel-blue), var(--navy-dark));
+      border: 2px solid var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .hero-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .hero-card-sub {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .hero-spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    .hero-spec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .spec-label {
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .spec-value {
+      color: var(--white);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       6. ABOUT & EDUCATION SECTION
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--slate-700);
+      margin-bottom: 1.1rem;
+    }
+
+    .edu-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--steel-blue);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-badge {
+      display: inline-block;
+      background-color: var(--steel-blue-light);
+      color: var(--steel-blue-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-degree {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-college {
+      font-weight: 600;
+      color: var(--steel-blue-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-univ {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      margin-bottom: 1rem;
+    }
+
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 1rem;
+    }
+
+    .coursework-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .course-tag {
+      background-color: var(--slate-100);
+      color: var(--navy-mid);
+      border: 1px solid var(--slate-200);
+      padding: 0.3rem 0.68rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       7. SKILLS SECTION (3 Structured Cards)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .skill-category-card {
+      background-color: var(--bg-offwhite);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .skill-category-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--slate-300);
+    }
+
+    .skill-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon.civil {
+      background-color: var(--amber-light);
+      color: var(--amber-dark);
+    }
+
+    .skill-icon.tech {
+      background-color: var(--steel-blue-light);
+      color: var(--steel-blue-dark);
+    }
+
+    .skill-icon.sports {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .skill-cat-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      line-height: 1.3;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .skill-item {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+    }
+
+    .skill-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--navy-dark);
+      font-size: 0.92rem;
+    }
+
+    .skill-level {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background-color: var(--slate-100);
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    .skill-desc {
+      font-size: 0.83rem;
+      color: var(--slate-600);
+    }
+
+    /* ==========================================================================
+       8. PROJECTS SECTION (Filterable 4-Card Grid)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--slate-300);
+      background-color: var(--white);
+      color: var(--slate-700);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy-dark);
+      color: var(--navy-dark);
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy-dark);
+      color: var(--white);
+      border-color: var(--navy-dark);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.85rem;
+    }
+
+    .project-badge.civil {
+      background-color: var(--amber-light);
+      color: var(--amber-dark);
+    }
+
+    .project-badge.python {
+      background-color: var(--steel-blue-light);
+      color: var(--steel-blue-dark);
+    }
+
+    .project-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tool-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--steel-blue-dark);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--steel-blue-light);
+      transition: var(--transition);
+    }
+
+    .project-link:hover {
+      background-color: var(--steel-blue);
+      color: var(--white);
+    }
+
+    .project-link.secondary {
+      background-color: var(--slate-100);
+      color: var(--navy-mid);
+    }
+
+    .project-link.secondary:hover {
+      background-color: var(--navy-mid);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       9. ACTIVITIES, CLUBS & CERTIFICATIONS SECTION (4-Card Grid)
+       ========================================================================== */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+    }
+
+    .activity-card {
+      background-color: var(--bg-offwhite);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .activity-card:nth-child(even) {
+      border-top-color: var(--steel-blue);
+    }
+
+    .activity-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .activity-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+
+    .activity-card:nth-child(even) .activity-tag {
+      color: var(--steel-blue-dark);
+    }
+
+    .activity-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .activity-desc {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+    }
+
+    /* ==========================================================================
+       10. CONTACT SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background-color: var(--navy-dark);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .contact-info-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-info-text {
+      color: var(--slate-300);
+      font-size: 0.93rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .contact-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: var(--transition);
+    }
+
+    .contact-link-item:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: var(--amber-bright);
+    }
+
+    .contact-link-label {
+      display: block;
+      font-size: 0.73rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-link-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    .contact-form {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--navy-dark);
+      background-color: var(--bg-offwhite);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--steel-blue);
+      background-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--navy-dark);
+      color: #94a3b8;
+      padding: 2rem 0;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer strong {
+      color: var(--white);
+    }
+
+    .back-to-top {
+      color: var(--amber-bright);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .back-to-top:hover {
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 4.25rem;
+        left: 0;
+        right: 0;
+        background-color: var(--navy-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.25rem 1.5rem;
+        gap: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        padding: 0.5rem 0;
+      }
+
+      .projects-grid,
+      .activities-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HEADER & STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-badge">S</span>
+        <span>Samrat</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>Open to Civil Engineering &amp; Tech Internships</span>
+          </div>
+          <h1 class="hero-name">Samrat</h1>
+          <p class="hero-headline">
+            2nd Year B.Tech Civil Engineering Student | Bhagalpur College of Engineering | Python Learner
+          </p>
+          <p class="hero-intro">
+            Currently in my 3rd semester, building a solid foundation in structural design, CAD drafting, and material testing while applying beginner Python programming to streamline engineering calculations and problem-solving.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <!-- Profile Overview Card -->
+        <aside class="hero-card" aria-label="Profile Overview">
+          <div class="hero-card-header">
+            <div class="avatar-initials">SC</div>
+            <div>
+              <div class="hero-card-title">Samrat</div>
+              <div class="hero-card-sub">2nd Year &bull; 3rd Semester (2025 &ndash; 2029)</div>
+            </div>
+          </div>
+          <div class="hero-spec-list">
+            <div class="hero-spec-item">
+              <span class="spec-label">Degree</span>
+              <span class="spec-value">B.Tech in Civil Engineering</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">Academic Year</span>
+              <span class="spec-value">2nd Year (3rd Sem) &bull; 2025&ndash;2029</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">University</span>
+              <span class="spec-value">Bihar Engineering University &mdash; BCE Bhagalpur</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">Core Focus</span>
+              <span class="spec-value">Structural Design, CAD &amp; Lab Testing</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">Tech Stack</span>
+              <span class="spec-value">Python (Beginner), Git &amp; GitHub, MS Excel</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">Athletics</span>
+              <span class="spec-value">Table Tennis Player &amp; Team Coordinator</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT & EDUCATION SECTION (#about)
+         ====================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Background</span>
+          <h2 class="section-title">About &amp; Education</h2>
+          <p class="section-subtitle">
+            Bridging classical civil engineering principles with analytical programming and competitive teamwork.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Narrative -->
+          <div class="about-text">
+            <p>
+              Hello! I am <strong>Samrat</strong>, a <strong>2nd Year (3rd Semester, 2025 &ndash; 2029 Batch)</strong> undergraduate student pursuing a <strong>B.Tech in Civil Engineering</strong> at <strong>Bhagalpur College of Engineering (BCE), Bhagalpur</strong>. I am deeply interested in how resilient structures, highways, and water infrastructure are designed, tested, and constructed to serve communities.
+            </p>
+            <p>
+              Alongside my engineering coursework, I am actively learning <strong>beginner Python scripting</strong> to automate repetitive engineering formulas, structure laboratory data, and sharpen my logical problem-solving skills.
+            </p>
+            <p>
+              Outside classrooms and labs, playing competitive and recreational <strong>Table Tennis</strong> has instilled sharp focus, fast decision-making under pressure, and strong team coordination—qualities I bring into every group survey and project.
+            </p>
+          </div>
+
+          <!-- Right Column: Education Card -->
+          <div class="edu-card">
+            <span class="edu-badge">Undergraduate Education</span>
+            <h3 class="edu-degree">B.Tech in Civil Engineering &mdash; 2nd Year, 3rd Semester</h3>
+            <p class="edu-college">Bhagalpur College of Engineering (BCE), Bhagalpur</p>
+            <p class="edu-univ">Affiliated to Bihar Engineering University (BEU), Patna</p>
+
+            <div class="edu-meta">
+              <strong>Current Status:</strong> 2nd Year, 3rd Semester | <strong>Batch:</strong> 2025 &ndash; 2029
+            </div>
+
+            <h4 class="coursework-title">Core Subjects &amp; Lab Focus</h4>
+            <div class="tag-cloud">
+              <span class="course-tag">Strength of Materials</span>
+              <span class="course-tag">Fluid Mechanics</span>
+              <span class="course-tag">Surveying</span>
+              <span class="course-tag">Engineering Mathematics</span>
+              <span class="course-tag">Concrete &amp; Material Testing (IS Codes)</span>
+              <span class="course-tag">Engineering Mechanics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SKILLS SECTION (#skills)
+         ====================================================================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Skills &amp; Competencies</h2>
+          <p class="section-subtitle">
+            Organized across core civil engineering practices, digital &amp; programming tools, and sports teamwork.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Card 1: Civil Engineering & Drafting -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-icon civil" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 20h20M4 20V8l8-4 8 4v12M9 20v-6h6v6" />
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">Civil Engineering &amp; Drafting</h3>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">AutoCAD 2D Drafting</span>
+                  <span class="skill-level">Drafting</span>
+                </div>
+                <p class="skill-desc">Residential floor plans, sectional elevations, and clean geometric layouts.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Plane &amp; Theodolite Surveying</span>
+                  <span class="skill-level">Field Lab</span>
+                </div>
+                <p class="skill-desc">Chain, compass, Auto Level leveling, traversing, and angular measurements.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Concrete &amp; Aggregate Lab Testing (IS 383 / IS 4031)</span>
+                  <span class="skill-level">IS Standards</span>
+                </div>
+                <p class="skill-desc">Sieve analysis, cement consistency, setting time, slump, and cube strength testing.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Engineering Mechanics &amp; Structural Basics</span>
+                  <span class="skill-level">Core Theory</span>
+                </div>
+                <p class="skill-desc">Equilibrium analysis, shear force &amp; bending moment diagrams, and stress concepts.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Technical Report &amp; Lab Tabulation</span>
+                  <span class="skill-level">Documentation</span>
+                </div>
+                <p class="skill-desc">Structured lab observation sheets, error calculations, and formal engineering reports.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Programming & Digital Tools -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-icon tech" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">Programming &amp; Digital Tools</h3>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Python &mdash; Beginner Scripting, CLI &amp; Logic</span>
+                  <span class="skill-level">Beginner</span>
+                </div>
+                <p class="skill-desc">Functions, loops, conditionals, dictionaries, and command-line engineering tools.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Git &amp; GitHub Version Control</span>
+                  <span class="skill-level">Beginner</span>
+                </div>
+                <p class="skill-desc">Repository initialization, commits, README documentation, and code hosting.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">MS Excel &mdash; Formulas &amp; Engineering Data</span>
+                  <span class="skill-level">Intermediate</span>
+                </div>
+                <p class="skill-desc">Gradation curves, lab data tables, conditional formulas, and unit conversions.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">HTML5 &amp; CSS3 Basics</span>
+                  <span class="skill-level">Beginner</span>
+                </div>
+                <p class="skill-desc">Semantic markup, Flexbox/Grid layouts, and responsive web page structuring.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Problem Solving &amp; Algorithmic Logic</span>
+                  <span class="skill-level">Foundational</span>
+                </div>
+                <p class="skill-desc">Breaking engineering and mathematical problems into step-by-step code workflows.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Sports, Teamwork & Leadership -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-icon sports" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8 15l8-8"></path>
+                  <circle cx="16.5" cy="7.5" r="1.5"></circle>
+                </svg>
+              </div>
+              <h3 class="skill-cat-title">Sports, Teamwork &amp; Leadership</h3>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Competitive &amp; Recreational Table Tennis</span>
+                  <span class="skill-level">Singles &amp; Doubles</span>
+                </div>
+                <p class="skill-desc">Strong spin control, quick footwork, consistent rallies, and doubles partner synergy.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Team Coordination &amp; Tournament Organization</span>
+                  <span class="skill-level">Organizer</span>
+                </div>
+                <p class="skill-desc">Coordinating campus table tennis fixtures, practice schedules, and doubles pairings.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Quick Decision-Making Under Pressure</span>
+                  <span class="skill-level">Competitive Edge</span>
+                </div>
+                <p class="skill-desc">Adapting tactics mid-match and staying calm during high-stakes tie-break points.</p>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-top">
+                  <span class="skill-name">Peer Collaboration &amp; Event Support</span>
+                  <span class="skill-level">Teamwork</span>
+                </div>
+                <p class="skill-desc">Clear communication and shared responsibility across field surveys and college events.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROJECTS SECTION (#projects)
+         EDIT NOTE: Replace placeholder links and customize project summaries.
+         ====================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Portfolio Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Academic civil engineering drafting and lab projects alongside beginner Python command-line utilities.
+          </p>
+        </div>
+
+        <!-- Category Filter Controls -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="civil">Civil Engineering</button>
+          <button type="button" class="filter-btn" data-filter="python">Python</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Civil Engineering -->
+          <article class="project-card" data-category="civil">
+            <div>
+              <span class="project-badge civil">Civil Engineering</span>
+              <h3 class="project-title">2D Residential Floor Plan &amp; Elevation in AutoCAD</h3>
+              <p class="project-desc">
+                Drafted a scaled 2BHK residential building floor plan and front elevation adhering to standard room dimensions, wall thicknesses, and ventilation norms. Applied layer management, dimension styles, and title-block annotations for clear engineering readability.
+              </p>
+              <div class="project-tools">
+                <span class="tool-chip">AutoCAD</span>
+                <span class="tool-chip">Drafting</span>
+                <span class="tool-chip">IS Codes</span>
+              </div>
+            </div>
+            <!-- EDIT NOTE: Replace href="#" with your Google Drive PDF / CAD drawing link -->
+            <div class="project-links">
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">View Drawing Sheet</a>
+              <a href="#" class="project-link secondary" target="_blank" rel="noopener noreferrer">Project Notes</a>
+            </div>
+          </article>
+
+          <!-- Project 2: Civil Engineering -->
+          <article class="project-card" data-category="civil">
+            <div>
+              <span class="project-badge civil">Civil Engineering</span>
+              <h3 class="project-title">Aggregate &amp; Cement Lab Testing Analysis</h3>
+              <p class="project-desc">
+                Conducted standard laboratory tests including fine/coarse aggregate sieve analysis, specific gravity, normal consistency, and initial/final setting time of OPC cement. Tabulated observations and plotted particle-size gradation curves in MS Excel per IS 383 and IS 4031.
+              </p>
+              <div class="project-tools">
+                <span class="tool-chip">Concrete Lab</span>
+                <span class="tool-chip">IS 383 / IS 4031</span>
+                <span class="tool-chip">MS Excel</span>
+              </div>
+            </div>
+            <!-- EDIT NOTE: Replace href="#" with your lab report PDF or Excel sheet link -->
+            <div class="project-links">
+              <a href="#" class="project-link" target="_blank" rel="noopener noreferrer">Lab Report</a>
+              <a href="#" class="project-link secondary" target="_blank" rel="noopener noreferrer">Excel Data Sheet</a>
+            </div>
+          </article>
+
+          <!-- Project 3: Python -->
+          <article class="project-card" data-category="python">
+            <div>
+              <span class="project-badge python">Python</span>
+              <h3 class="project-title">Civil Engineering Formula &amp; Unit Converter CLI</h3>
+              <p class="project-desc">
+                Built a menu-driven Python command-line application to convert common civil engineering units (stress, force, area, and volume) and estimate basic concrete mix quantities. Structured with modular functions and input error handling to prevent invalid entries.
+              </p>
+              <div class="project-tools">
+                <span class="tool-chip">Python</span>
+                <span class="tool-chip">CLI</span>
+                <span class="tool-chip">Math Logic</span>
+              </div>
+            </div>
+            <!-- EDIT NOTE: Replace href with your GitHub repository URL -->
+            <div class="project-links">
+              <a href="https://github.com/" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              <a href="#" class="project-link secondary" target="_blank" rel="noopener noreferrer">Code Overview</a>
+            </div>
+          </article>
+
+          <!-- Project 4: Python -->
+          <article class="project-card" data-category="python">
+            <div>
+              <span class="project-badge python">Python</span>
+              <h3 class="project-title">Interactive Engineering &amp; GK Quiz Engine</h3>
+              <p class="project-desc">
+                Developed an interactive terminal-based quiz engine using Python lists and dictionaries covering basic Civil Engineering concepts and general knowledge. Features automated score tracking, instant answer feedback, and percentage performance summaries.
+              </p>
+              <div class="project-tools">
+                <span class="tool-chip">Python</span>
+                <span class="tool-chip">Data Structures</span>
+                <span class="tool-chip">GitHub</span>
+              </div>
+            </div>
+            <!-- EDIT NOTE: Replace href with your GitHub repository URL -->
+            <div class="project-links">
+              <a href="https://github.com/" class="project-link" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              <a href="#" class="project-link secondary" target="_blank" rel="noopener noreferrer">Sample Output</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ACTIVITIES, CLUBS & CERTIFICATIONS SECTION (#activities)
+         ====================================================================== -->
+    <section id="activities" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Campus &amp; Beyond</span>
+          <h2 class="section-title">Activities, Clubs &amp; Certifications</h2>
+          <p class="section-subtitle">
+            Active involvement in campus sports, departmental societies, technical workshops, and competitive exam preparation.
+          </p>
+        </div>
+
+        <div class="activities-grid">
+          <!-- Card 1: Sports & Teamwork — Table Tennis -->
+          <div class="activity-card">
+            <span class="activity-tag">Sports &amp; Teamwork</span>
+            <h3 class="activity-title">Table Tennis Player &amp; Match Coordinator</h3>
+            <p class="activity-desc">
+              Representing and playing competitive singles and doubles Table Tennis at BCE Bhagalpur, organizing campus doubles matches, and building strong teamwork, agility, and focus.
+            </p>
+          </div>
+
+          <!-- Card 2: Technical Clubs & Campus Societies -->
+          <div class="activity-card">
+            <span class="activity-tag">Campus Societies</span>
+            <h3 class="activity-title">Technical Clubs &amp; Civil Engineering Events</h3>
+            <p class="activity-desc">
+              Active participation in Civil Engineering departmental activities, technical clubs, and hands-on bridge and structural model-making competitions at BCE Bhagalpur.
+            </p>
+          </div>
+
+          <!-- Card 3: Workshops & Technical Certifications -->
+          <div class="activity-card">
+            <span class="activity-tag">Certifications &amp; Workshops</span>
+            <h3 class="activity-title">Workshops &amp; Technical Skill Foundations</h3>
+            <p class="activity-desc">
+              Hands-on exposure to AutoCAD 2D drafting workflows, 3D printing fundamentals, and introductory Python programming exercises through college workshops and online modules.
+            </p>
+          </div>
+
+          <!-- Card 4: Competitive Exam & Skill Preparation -->
+          <div class="activity-card">
+            <span class="activity-tag">Academic Discipline</span>
+            <h3 class="activity-title">GATE &amp; ESE Core Subject Preparation</h3>
+            <p class="activity-desc">
+              Consistent problem-solving practice across core Civil Engineering subjects for GATE and Engineering Services Examination (ESE) alongside regular Python coding practice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT SECTION (#contact)
+         EDIT NOTE: Replace placeholder email, GitHub, and LinkedIn details below.
+         ====================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Connect</span>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-subtitle">
+            Open to summer internships, collaborative student projects, and engineering or Python discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Direct Info & Links -->
+          <div class="contact-info-card">
+            <h3 class="contact-info-title">Contact Details</h3>
+            <p class="contact-info-text">
+              Feel free to connect via email or social profiles, or send a quick message using the form.
+            </p>
+
+            <div class="contact-links-list">
+              <!-- EDIT EMAIL HERE -->
+              <a href="mailto:samrat.civil.bce@example.com" class="contact-link-item">
+                <div>
+                  <span class="contact-link-label">Email</span>
+                  <span class="contact-link-value">samrat.civil.bce@example.com</span>
+                </div>
+              </a>
+
+              <!-- EDIT GITHUB URL HERE -->
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                <div>
+                  <span class="contact-link-label">GitHub</span>
+                  <span class="contact-link-value">github.com/samrat-civil</span>
+                </div>
+              </a>
+
+              <!-- EDIT LINKEDIN URL HERE -->
+              <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+                <div>
+                  <span class="contact-link-label">LinkedIn</span>
+                  <span class="contact-link-value">linkedin.com/in/samrat-bce</span>
+                </div>
+              </a>
+
+              <div class="contact-link-item">
+                <div>
+                  <span class="contact-link-label">Location</span>
+                  <span class="contact-link-value">Bhagalpur College of Engineering, Bhagalpur, Bihar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="senderName" class="form-label">Your Name</label>
+              <input type="text" id="senderName" name="name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail" class="form-label">Email Address</label>
+              <input type="email" id="senderEmail" name="email" class="form-control" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage" class="form-label">Message</label>
+              <textarea id="senderMessage" name="message" class="form-control" placeholder="Write your message regarding internships, projects, or collaboration..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        &copy; <span id="currentYear"></span> <strong>Samrat</strong> &mdash; B.Tech Civil Engineering, Bhagalpur College of Engineering (BCE).
+      </p>
+      <a href="#home" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIGHTWEIGHT VANILLA JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Set current copyright year automatically
+      const yearSpan = document.getElementById("currentYear");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // 2. Mobile Navigation Hamburger Toggle
+      const navToggle = document.getElementById("navToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // Close mobile menu after selecting any navigation link
+        navLinks.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 3. Project Category Filtering ("All Projects", "Civil Engineering", "Python")
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const selectedCategory = button.getAttribute("data-filter");
+
+          projectCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-category");
+            if (selectedCategory === "all" || cardCategory === selectedCategory) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // 4. Client-Side Contact Form Validation & Instant Confirmation
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const name = document.getElementById("senderName").value.trim();
+          const email = document.getElementById("senderEmail").value.trim();
+          const message = document.getElementById("senderMessage").value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!name || !email || !message) {
+            formFeedback.textContent = "Please fill in your name, email address, and message before submitting.";
+            formFeedback.className = "form-feedback error";
+            return;
+          }
+
+          if (!emailPattern.test(email)) {
+            formFeedback.textContent = "Please enter a valid email address.";
+            formFeedback.className = "form-feedback error";
+            return;
+          }
+
+          formFeedback.textContent = `Thank you, ${name}! Your message has been received. You can also reach Samrat directly via email on the left.`;
+          formFeedback.className = "form-feedback success";
+          contactForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
